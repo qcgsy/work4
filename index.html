@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="拾光文创｜个性化文创礼品商城，支持模拟时钟、购物车、满额优惠与时段优惠计算。">
+  <title>拾光文创｜个性化线上商城</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="brand">拾光文创<small>CULTURAL CREATIVE</small></div>
+      <div class="top-note">文创礼品 · 原创设计</div>
+      <a class="cart-link" href="#cartArea" aria-label="前往购物车">🛒 购物车 <span id="cartCount">0</span></a>
+    </header>
+
+    <section class="hero" aria-labelledby="heroTitle">
+      <div>
+        <p class="eyebrow">ORIENTAL INSPIRATION</p>
+        <h1 id="heroTitle">把东方灵感，带回家</h1>
+        <p class="hero-text">原创纹样、手账与黄铜小物，<br>让日常多一点值得收藏的仪式感。</p>
+        <a class="hero-link" href="#goodsArea">开始选购</a>
+      </div>
+      <div class="hero-icon" aria-hidden="true">🎁</div>
+    </section>
+
+    <main>
+      <div class="clock-order-grid">
+        <section class="panel" aria-labelledby="clockTitle">
+          <p class="eyebrow">CURRENT TIME</p>
+          <h2 id="clockTitle">现在几点？</h2>
+          <div class="clock" id="clock" aria-hidden="true">
+            <span class="num n12">12</span>
+            <span class="num n1">1</span>
+            <span class="num n2">2</span>
+            <span class="num n3">3</span>
+            <span class="num n4">4</span>
+            <span class="num n5">5</span>
+            <span class="num n6">6</span>
+            <span class="num n7">7</span>
+            <span class="num n8">8</span>
+            <span class="num n9">9</span>
+            <span class="num n10">10</span>
+            <span class="num n11">11</span>
+            <div class="hand hour" id="hourHand"></div>
+            <div class="hand minute" id="minuteHand"></div>
+            <div class="hand second" id="secondHand"></div>
+            <div class="pin"></div>
+          </div>
+          <div class="digital" id="digitalClock">00:00:00</div>
+          <div class="date" id="dateLine">正在获取日期</div>
+          <div class="time-rule" id="timeRule" aria-live="polite">正在判断优惠时段</div>
+        </section>
+
+        <section class="panel" id="cartArea" aria-labelledby="cartTitle">
+          <p class="eyebrow">ORDER SUMMARY</p>
+          <h2 id="cartTitle">我的购物车</h2>
+          <div class="cart-items" id="cartItems" aria-live="polite">
+            <p>请先选择商品。</p>
+          </div>
+          <div class="summary">
+            <div>
+              <p>商品总额</p>
+              <b id="goodsTotal">¥0.00</b>
+            </div>
+            <div>
+              <p>配送费用</p>
+              <b id="shippingFee">¥0.00</b>
+            </div>
+            <div>
+              <p>金额优惠</p>
+              <b id="amountDiscount">-¥0.00</b>
+            </div>
+            <div>
+              <p>时间优惠</p>
+              <b id="timeDiscount">-¥0.00</b>
+            </div>
+            <div class="pay-total">
+              <p>最终应付</p>
+              <b id="finalTotal">¥0.00</b>
+            </div>
+          </div>
+          <button class="checkout-btn" id="checkoutBtn" type="button">模拟结算</button>
+          <p class="message" id="message" role="status" aria-live="polite"></p>
+        </section>
+      </div>
+
+      <div class="goods-heading" id="goodsArea">
+        <div>
+          <h2>本店精选商品</h2>
+          <p>三件原创文创，把灵感装进日常。</p>
+        </div>
+        <p>满额优惠与时段优惠可叠加</p>
+      </div>
+
+      <div class="goods-grid">
+        <article class="goods-card">
+          <div class="goods-picture" aria-hidden="true">🎁<i>送礼优选</i></div>
+          <h3>「山河」文创礼盒</h3>
+          <p class="goods-desc">烫金山水纹样 · 书签与徽章礼盒</p>
+          <div class="goods-price">¥49.00</div>
+          <input type="button" value="加入购物车" data-add="0" aria-label="将「山河」文创礼盒加入购物车">
+        </article>
+
+        <article class="goods-card">
+          <div class="goods-picture" aria-hidden="true">📒<i>原创插画</i></div>
+          <h3>「城市漫游」手账本</h3>
+          <p class="goods-desc">布面精装 · 100g 米白内页</p>
+          <div class="goods-price">¥39.00</div>
+          <input type="button" value="加入购物车" data-add="1" aria-label="将「城市漫游」手账本加入购物车">
+        </article>
+
+        <article class="goods-card">
+          <div class="goods-picture" aria-hidden="true">🖊️<i>东方美学</i></div>
+          <h3>「榫卯」黄铜签字笔</h3>
+          <p class="goods-desc">黄铜笔身 · 书写顺滑有分量</p>
+          <div class="goods-price">¥35.00</div>
+          <input type="button" value="加入购物车" data-add="2" aria-label="将「榫卯」黄铜签字笔加入购物车">
+        </article>
+      </div>
+
+      <section class="rules panel" aria-labelledby="rulesTitle">
+        <p class="eyebrow">MEMBER BENEFITS</p>
+        <h2 id="rulesTitle">本店优惠规则</h2>
+        <div class="rules-grid">
+          <div>
+            <b>💰 金额优惠</b>
+            <p>商品总额不足 ¥59 按原价结算；¥59 至不足 ¥99 加收 ¥6 配送费；¥99 及以上立减 ¥10 且免配送费。</p>
+          </div>
+          <div>
+            <b>⏰ 时间优惠</b>
+            <p>每日 11:30–13:30 立减 ¥4；18:30–21:30 立减 ¥6。</p>
+          </div>
+          <div>
+            <b>🧾 结算说明</b>
+            <p>最终应付 = 商品总额 + 配送费 − 金额优惠 − 时间优惠，两类优惠可叠加使用。</p>
+          </div>
+        </div>
+        <p class="note">本页面仅为课堂模拟，不涉及真实交易或支付。</p>
+      </section>
+    </main>
+
+    <footer class="footer">拾光文创 · JavaScript 基础应用课程作业</footer>
+  </div>
+
+  <script>
+    // ===== 商品数据：与上方三张商品卡片一一对应 =====
+    var PRODUCTS = [
+      { name: "「山河」文创礼盒", price: 49, emoji: "🎁" },
+      { name: "「城市漫游」手账本", price: 39, emoji: "📒" },
+      { name: "「榫卯」黄铜签字笔", price: 35, emoji: "🖊️" }
+    ];
+
+    // 两个时间优惠时段
+    var TIME_RULES = [
+      { name: "午间文创时光", start: "11:30", end: "13:30", discount: 4 },
+      { name: "夜间灵感时刻", start: "18:30", end: "21:30", discount: 6 }
+    ];
+
+    // 数组下标对应商品，数组元素是购物车中的数量
+    var cartQuantities = [0, 0, 0];
+
+    var cartItems = document.getElementById("cartItems");
+    var cartCount = document.getElementById("cartCount");
+    var goodsTotalEl = document.getElementById("goodsTotal");
+    var shippingFeeEl = document.getElementById("shippingFee");
+    var amountDiscountEl = document.getElementById("amountDiscount");
+    var timeDiscountEl = document.getElementById("timeDiscount");
+    var finalTotalEl = document.getElementById("finalTotal");
+    var messageEl = document.getElementById("message");
+    var digitalClockEl = document.getElementById("digitalClock");
+    var dateLineEl = document.getElementById("dateLine");
+    var timeRuleEl = document.getElementById("timeRule");
+    var hourHand = document.getElementById("hourHand");
+    var minuteHand = document.getElementById("minuteHand");
+    var secondHand = document.getElementById("secondHand");
+    var checkoutBtn = document.getElementById("checkoutBtn");
+
+    // 补零：9 -> "09"
+    function pad(number) {
+      return number < 10 ? "0" + number : String(number);
+    }
+
+    function formatMoney(amount) {
+      return "¥" + amount.toFixed(2);
+    }
+
+    // 把 "11:30" 转成从 0 点开始计算的分钟数
+    function clockToMinutes(clockText) {
+      var parts = clockText.split(":");
+      return Number(parts[0]) * 60 + Number(parts[1]);
+    }
+
+    // 根据当前时间查找正在生效的时段优惠；不在时段内返回 null
+    function getActiveTimeRule(now) {
+      var currentMinutes = now.getHours() * 60 + now.getMinutes();
+      for (var i = 0; i < TIME_RULES.length; i++) {
+        var rule = TIME_RULES[i];
+        if (currentMinutes >= clockToMinutes(rule.start) &&
+            currentMinutes <= clockToMinutes(rule.end)) {
+          return rule;
+        }
+      }
+      return null;
+    }
+
+    // 生成时段提示：当前优惠、下一场优惠或明日首场优惠
+    function getTimeRuleText(now) {
+      var currentMinutes = now.getHours() * 60 + now.getMinutes();
+      var activeRule = getActiveTimeRule(now);
+
+      if (activeRule) {
+        return "⏰ 当前为「" + activeRule.name + "」" +
+          activeRule.start + "–" + activeRule.end +
+          "，下单立减 " + formatMoney(activeRule.discount);
+      }
+
+      for (var i = 0; i < TIME_RULES.length; i++) {
+        if (currentMinutes < clockToMinutes(TIME_RULES[i].start)) {
+          return "⏰ 当前不在优惠时段，下一场 " +
+            TIME_RULES[i].start + "–" + TIME_RULES[i].end +
+            " 立减 " + formatMoney(TIME_RULES[i].discount);
+        }
+      }
+
+      return "⏰ 今日优惠已结束，明日 " +
+        TIME_RULES[0].start + "–" + TIME_RULES[0].end +
+        " 立减 " + formatMoney(TIME_RULES[0].discount);
+    }
+
+    // 计算购物车数据：商品总额、配送费、金额优惠、时间优惠和最终应付
+    function calculateTotal(now) {
+      now = now || new Date();
+
+      var goodsTotal = 0;   // 商品总额
+      var itemCount = 0;    // 商品总件数
+      var i;
+
+      for (i = 0; i < PRODUCTS.length; i++) {
+        goodsTotal += PRODUCTS[i].price * cartQuantities[i];
+        itemCount += cartQuantities[i];
+      }
+
+      var shippingFee = 0;      // 配送费用
+      var amountDiscount = 0;   // 金额优惠
+
+      // 统一金额规则：满 99 立减 10 且免配送费；满 59 不足 99 收 6 元配送费
+      if (goodsTotal >= 99) {
+        amountDiscount = 10;
+      } else if (goodsTotal >= 59) {
+        shippingFee = 6;
+      }
+
+      // 购物车为空时，不在结算中扣除时段优惠
+      var activeRule = getActiveTimeRule(now);
+      var timeDiscount = 0;
+      if (itemCount > 0 && activeRule) {
+        timeDiscount = activeRule.discount;
+      }
+
+      // 最终应付 = 商品总额 + 配送费 - 金额优惠 - 时间优惠
+      var finalTotal = goodsTotal + shippingFee - amountDiscount - timeDiscount;
+
+      return {
+        goodsTotal: goodsTotal,
+        shippingFee: shippingFee,
+        amountDiscount: amountDiscount,
+        timeDiscount: timeDiscount,
+        finalTotal: finalTotal,
+        itemCount: itemCount,
+        activeRule: activeRule
+      };
+    }
+
+    // 更新购物车下方的结算汇总
+    function updateSummary(now) {
+      var info = calculateTotal(now);
+
+      cartCount.textContent = String(info.itemCount);
+      goodsTotalEl.textContent = formatMoney(info.goodsTotal);
+      shippingFeeEl.textContent = formatMoney(info.shippingFee);
+      amountDiscountEl.textContent = "-" + formatMoney(info.amountDiscount);
+      timeDiscountEl.textContent = "-" + formatMoney(info.timeDiscount);
+      finalTotalEl.textContent = formatMoney(info.finalTotal);
+    }
+
+    // 把购物车数组渲染成商品行，并重新计算价格
+    function renderCart() {
+      var html = "";
+      var hasItems = false;
+      var i;
+
+      for (i = 0; i < PRODUCTS.length; i++) {
+        var quantity = cartQuantities[i];
+        if (quantity > 0) {
+          hasItems = true;
+          var subtotal = PRODUCTS[i].price * quantity;
+          html += '<div class="cart-row">' +
+            '<p>' + PRODUCTS[i].emoji + " " + PRODUCTS[i].name + " × " + quantity + '</p>' +
+            '<b>' + formatMoney(subtotal) + '</b>' +
+            '<input type="button" value="移除" data-remove="' + i +
+            '" aria-label="移除一件' + PRODUCTS[i].name + '">' +
+            '</div>';
+        }
+      }
+
+      if (!hasItems) {
+        html = "<p>请先选择商品。</p>";
+      }
+
+      cartItems.innerHTML = html;
+      updateSummary();
+    }
+
+    function addItem(index) {
+      cartQuantities[index] += 1;
+      renderCart();
+      messageEl.textContent = "🛒 已加入 " + PRODUCTS[index].name +
+        "，购物车共 " + calculateTotal().itemCount + " 件商品。";
+    }
+
+    function removeItem(index) {
+      if (cartQuantities[index] > 0) {
+        cartQuantities[index] -= 1;
+        renderCart();
+        messageEl.textContent = "已从购物车移除一件 " + PRODUCTS[index].name + "。";
+      }
+    }
+
+    // 每秒更新数字时间、日期、模拟时钟指针和时段提示
+    function updateClock() {
+      var now = new Date();
+      var hours = now.getHours();
+      var minutes = now.getMinutes();
+      var seconds = now.getSeconds();
+      var weekdays = ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"];
+
+      // 数字时间与日期
+      digitalClockEl.textContent = pad(hours) + ":" + pad(minutes) + ":" + pad(seconds);
+      dateLineEl.textContent = now.getFullYear() + "年" + (now.getMonth() + 1) + "月" +
+        now.getDate() + "日 · " + weekdays[now.getDay()];
+
+      // 圆形时钟指针：秒针每秒转 6°，分针和时针加入更平滑的偏移
+      secondHand.style.transform = "translateX(-50%) rotate(" + (seconds * 6) + "deg)";
+      minuteHand.style.transform = "translateX(-50%) rotate(" +
+        (minutes * 6 + seconds * 0.1) + "deg)";
+      hourHand.style.transform = "translateX(-50%) rotate(" +
+        ((hours % 12) * 30 + minutes * 0.5) + "deg)";
+
+      // 时间优惠状态和应付金额随当前时间实时更新
+      timeRuleEl.textContent = getTimeRuleText(now);
+      updateSummary(now);
+    }
+
+    // 为三个“加入购物车”按钮绑定点击事件
+    var addButtons = document.querySelectorAll("input[data-add]");
+    for (var i = 0; i < addButtons.length; i++) {
+      addButtons[i].addEventListener("click", function () {
+        addItem(Number(this.getAttribute("data-add")));
+      });
+    }
+
+    // 购物车中的“移除”按钮通过事件委托处理
+    cartItems.addEventListener("click", function (event) {
+      if (event.target && event.target.matches('input[data-remove]')) {
+        removeItem(Number(event.target.getAttribute("data-remove")));
+      }
+    });
+
+    // 模拟结算：只显示提示，不连接支付系统
+    checkoutBtn.addEventListener("click", function () {
+      var info = calculateTotal();
+
+      if (info.itemCount === 0) {
+        messageEl.textContent = "购物车还是空的，先挑一件喜欢的文创吧。";
+        return;
+      }
+
+      var timeText = info.timeDiscount > 0
+        ? "已叠加时段优惠 -" + formatMoney(info.timeDiscount)
+        : "当前没有时段优惠";
+      messageEl.textContent = "✅ 模拟订单已生成：共 " + info.itemCount +
+        " 件，最终应付 " + formatMoney(info.finalTotal) +
+        "（" + timeText + "）。本页面不涉及真实支付。";
+    });
+
+    // 首次渲染 + 每秒刷新时钟
+    renderCart();
+    updateClock();
+    setInterval(updateClock, 1000);
+  </script>
+</body>
+</html>
